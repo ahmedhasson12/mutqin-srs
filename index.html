@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1d4ed8" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مُتقِن SRS" />
+  <meta name="description" content="تطبيق مُتقِن للتكرار المتباعد الذكي لتعلم مفردات وجمل اللغة الإنجليزية مع النطق الصحيح والترجمة الفورية." />
+  <title>مُتقِن | Mutqin SRS — تعلم الإنجليزية بذكاء</title>
+
+  <!-- Inline SVG Icon so no external icon file is needed -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M256 112L96 192l160 80 160-80-160-80z'/%3E%3Cpath d='M96 336l160 80 160-80'/%3E%3Cpath d='M96 264l160 80 160-80'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cairo (Arabic) + Plus Jakarta Sans (English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       Mutqin SRS — UI/UX Pro Max Design System (Single-File Mobile Ready)
+       ========================================================================== */
+    :root {
+      --bg-canvas: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+
+      --brand-primary: #1d4ed8;
+      --brand-hover: #1e40af;
+      --brand-soft: #eff6ff;
+      --brand-border: #bfdbfe;
+
+      --hard-text: #b91c1c;
+      --hard-bg: #fef2f2;
+      --hard-border: #fecaca;
+
+      --medium-text: #b45309;
+      --medium-bg: #fffbeb;
+      --medium-border: #fde68a;
+
+      --easy-text: #047857;
+      --easy-bg: #ecfdf5;
+      --easy-border: #a7f3d0;
+
+      --mastered-text: #0f766e;
+      --mastered-bg: #f0fdfa;
+      --mastered-border: #99f6e4;
+
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 4px 12px -2px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 28px -6px rgba(15, 23, 42, 0.12);
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-full: 9999px;
+
+      --font-ar: 'Cairo', system-ui, -apple-system, sans-serif;
+      --font-en: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0b1120;
+      --bg-surface: #111827;
+      --bg-subtle: #1e293b;
+      --border-color: #1f2937;
+      --border-strong: #334155;
+
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+
+      --brand-primary: #3b82f6;
+      --brand-hover: #60a5fa;
+      --brand-soft: rgba(59, 130, 246, 0.14);
+      --brand-border: rgba(59, 130, 246, 0.35);
+
+      --hard-text: #fca5a5;
+      --hard-bg: rgba(239, 68, 68, 0.14);
+      --hard-border: rgba(239, 68, 68, 0.35);
+
+      --medium-text: #fcd34d;
+      --medium-bg: rgba(245, 158, 11, 0.14);
+      --medium-border: rgba(245, 158, 11, 0.35);
+
+      --easy-text: #6ee7b7;
+      --easy-bg: rgba(16, 185, 129, 0.14);
+      --easy-border: rgba(16, 185, 129, 0.35);
+
+      --mastered-text: #5eead4;
+      --mastered-bg: rgba(20, 184, 166, 0.14);
+      --mastered-border: rgba(20, 184, 166, 0.35);
+
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+      --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-ar);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--brand-primary);
+      outline-offset: 2px;
+    }
+
+    .hidden { display: none !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding-inline: 16px;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--brand-primary);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.2;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-en {
+      font-family: var(--font-en);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--brand-primary);
+      background: var(--brand-soft);
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+    }
+
+    .brand-subtitle {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 6px;
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 8px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover { background: var(--bg-subtle); color: var(--text-primary); }
+    .nav-btn.active {
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      border-color: var(--brand-border);
+    }
+
+    .nav-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding-inline: 6px;
+      border-radius: var(--radius-full);
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .nav-badge.badge-success { background: var(--mastered-text); }
+    .nav-badge.badge-neutral {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-width: 42px;
+      min-height: 42px;
+      padding-inline: 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .icon-btn:hover { background: var(--bg-subtle); }
+    [data-theme="light"] .icon-sun { display: none; }
+    [data-theme="dark"] .icon-moon { display: none; }
+
+    /* Main Content */
+    .main-content {
+      padding-top: 20px;
+      padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    }
+
+    @media (min-width: 820px) {
+      .main-content {
+        padding-top: 28px;
+        padding-bottom: 48px;
+      }
+    }
+
+    .sim-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-md);
+      background: var(--medium-bg);
+      border: 1px solid var(--medium-border);
+      color: var(--medium-text);
+      font-size: 0.9rem;
+    }
+
+    .sim-banner-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      margin: 0 0 4px;
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .section-desc {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .kpi-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      font-size: 0.85rem;
+    }
+
+    .kpi-label { color: var(--text-secondary); }
+    .kpi-val { font-size: 1rem; font-weight: 800; color: var(--brand-primary); }
+    .kpi-pill-success .kpi-val { color: var(--mastered-text); }
+
+    /* Cards & Flashcard */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flashcard {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    @media (min-width: 640px) {
+      .flashcard { padding: 36px; }
+    }
+
+    .flashcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .progress-wrap {
+      flex: 1;
+      height: 8px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--brand-primary);
+      border-radius: var(--radius-full);
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .flashcard-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-type { background: var(--bg-subtle); color: var(--text-secondary); border-color: var(--border-color); }
+    .badge-hard { background: var(--hard-bg); color: var(--hard-text); border-color: var(--hard-border); }
+    .badge-medium { background: var(--medium-bg); color: var(--medium-text); border-color: var(--medium-border); }
+    .badge-easy { background: var(--easy-bg); color: var(--easy-text); border-color: var(--easy-border); }
+    .badge-mastered { background: var(--mastered-bg); color: var(--mastered-text); border-color: var(--mastered-border); }
+
+    .flashcard-english {
+      font-family: var(--font-en);
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 800;
+      text-align: center;
+      color: var(--text-primary);
+      margin: 12px 0 20px;
+      line-height: 1.35;
+      unicode-bidi: isolate;
+      word-wrap: break-word;
+    }
+
+    .flashcard-audio-bar {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .btn-audio {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn-audio:hover { background: var(--brand-primary); color: #ffffff; }
+    .btn-audio:active { transform: scale(0.97); }
+
+    .flashcard-answer {
+      padding-top: 22px;
+      margin-top: 20px;
+      border-top: 1px dashed var(--border-strong);
+      text-align: center;
+    }
+
+    .flashcard-arabic {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--brand-primary);
+      margin: 0 0 8px;
+    }
+
+    .flashcard-note {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin: 0 0 22px;
+    }
+
+    .rating-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 600px) {
+      .rating-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .rate-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 62px;
+      padding: 10px 8px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid transparent;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+
+    .rate-btn:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+    .rate-btn strong { font-size: 0.98rem; }
+    .rate-btn span { font-size: 0.78rem; opacity: 0.9; }
+
+    .rate-hard { background: var(--hard-bg); color: var(--hard-text); border-color: var(--hard-border); }
+    .rate-medium { background: var(--medium-bg); color: var(--medium-text); border-color: var(--medium-border); }
+    .rate-easy { background: var(--easy-bg); color: var(--easy-text); border-color: var(--easy-border); }
+    .rate-mastered { background: var(--mastered-bg); color: var(--mastered-text); border-color: var(--mastered-border); }
+
+    /* Forms */
+    .form-card { max-width: 680px; padding: 24px; }
+    .form-group { margin-bottom: 18px; }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .form-label { display: block; font-size: 0.92rem; font-weight: 700; color: var(--text-primary); }
+    .required { color: var(--hard-text); }
+    .type-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+    }
+
+    .input-with-actions { display: flex; flex-direction: column; gap: 8px; }
+    @media (min-width: 540px) {
+      .input-with-actions { flex-direction: row; }
+    }
+
+    .inline-audio-group { display: flex; gap: 8px; }
+
+    .form-input {
+      width: 100%;
+      min-height: 46px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-size: 1rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--brand-primary);
+      background: var(--bg-surface);
+    }
+
+    .input-en { font-family: var(--font-en); font-weight: 600; }
+
+    .btn-translate {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--brand-border);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .btn-translate:hover { background: var(--brand-primary); color: #ffffff; }
+
+    .difficulty-selector {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 600px) {
+      .difficulty-selector { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .diff-option input { position: absolute; opacity: 0; pointer-events: none; }
+    .diff-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-color);
+      background: var(--bg-canvas);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .diff-box strong { font-size: 0.92rem; }
+    .diff-box small { font-size: 0.75rem; color: var(--text-muted); }
+
+    .diff-hard input:checked + .diff-box { background: var(--hard-bg); border-color: var(--hard-text); color: var(--hard-text); }
+    .diff-medium input:checked + .diff-box { background: var(--medium-bg); border-color: var(--medium-text); color: var(--medium-text); }
+    .diff-easy input:checked + .diff-box { background: var(--easy-bg); border-color: var(--easy-text); color: var(--easy-text); }
+    .diff-mastered input:checked + .diff-box { background: var(--mastered-bg); border-color: var(--mastered-text); color: var(--mastered-text); }
+
+    /* Buttons */
+    .btn-primary, .btn-secondary, .btn-outline, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.92rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .btn-lg { width: 100%; min-height: 50px; font-size: 1rem; }
+    .btn-sm { min-height: 38px; padding: 6px 12px; font-size: 0.84rem; }
+
+    .btn-primary { background: var(--brand-primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--brand-hover); }
+
+    .btn-secondary { background: var(--mastered-bg); color: var(--mastered-text); border-color: var(--mastered-border); }
+    .btn-secondary:hover { background: var(--mastered-text); color: #ffffff; }
+
+    .btn-outline { background: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-outline:hover { background: var(--bg-subtle); }
+
+    .btn-ghost { background: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover { background: var(--bg-subtle); color: var(--text-primary); }
+
+    /* Toolbar & Lists */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .search-box { position: relative; flex: 1; min-width: 240px; }
+    .search-box svg {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 8px 40px 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+    }
+
+    .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-chip {
+      min-height: 38px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .filter-chip.active {
+      background: var(--brand-primary);
+      color: #ffffff;
+      border-color: var(--brand-primary);
+    }
+
+    .words-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .words-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .word-item-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .word-item-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .word-item-en {
+      font-family: var(--font-en);
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 8px 0 4px;
+      unicode-bidi: isolate;
+    }
+
+    .word-item-ar { font-size: 1rem; font-weight: 600; color: var(--text-secondary); margin: 0; }
+    .word-item-note { font-size: 0.82rem; color: var(--text-muted); margin: 6px 0 0; }
+
+    .word-item-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .mini-audio-btns { display: flex; gap: 6px; }
+    .btn-mini {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .btn-mini:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+    .btn-danger-ghost { color: var(--hard-text); border-color: transparent; background: transparent; }
+    .btn-danger-ghost:hover { background: var(--hard-bg); }
+
+    /* Audio Drill Panel */
+    .audio-drill-panel {
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--mastered-bg);
+      border: 1.5px solid var(--mastered-border);
+      text-align: center;
+    }
+
+    .drill-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .drill-badge { font-size: 0.82rem; font-weight: 800; color: var(--mastered-text); }
+    .drill-counter { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); }
+    .drill-en { font-family: var(--font-en); font-size: 1.5rem; font-weight: 800; margin: 6px 0; unicode-bidi: isolate; }
+    .drill-ar { font-size: 1.05rem; font-weight: 700; color: var(--mastered-text); margin: 0 0 16px; }
+    .drill-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 720px) {
+      .tools-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .tool-card { padding: 18px; }
+    .tool-card-head { display: flex; align-items: center; gap: 8px; color: var(--brand-primary); margin-bottom: 6px; }
+    .tool-card-head h3 { margin: 0; font-size: 1rem; font-weight: 800; color: var(--text-primary); }
+    .tool-card-desc { margin: 0 0 14px; font-size: 0.86rem; color: var(--text-secondary); }
+    .sim-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .file-upload-label { cursor: pointer; }
+
+    /* Empty States */
+    .empty-state {
+      text-align: center;
+      padding: 44px 20px;
+      background: var(--bg-surface);
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    .empty-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: var(--radius-full);
+      background: var(--brand-soft);
+      color: var(--brand-primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .empty-title { margin: 0 0 6px; font-size: 1.15rem; font-weight: 800; }
+    .empty-desc { margin: 0 auto 20px; max-width: 420px; font-size: 0.92rem; color: var(--text-secondary); }
+
+    /* Mobile Bottom Nav */
+    .mobile-bottom-nav {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    @media (min-width: 820px) {
+      .mobile-bottom-nav { display: none; }
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 60px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .mobile-nav-btn.active { color: var(--brand-primary); }
+    .mobile-icon-wrap { position: relative; display: inline-flex; }
+    .mobile-dot {
+      position: absolute;
+      top: -6px;
+      left: -12px;
+      min-width: 18px;
+      height: 18px;
+      padding-inline: 4px;
+      border-radius: var(--radius-full);
+      background: var(--brand-primary);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+    .mobile-dot.dot-success { background: var(--mastered-text); }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(92vw, 400px);
+      pointer-events: none;
+    }
+
+    @media (min-width: 820px) {
+      .toast-container { bottom: 24px; }
+    }
+
+    .toast {
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">مُتقِن <span class="brand-en" dir="ltr">Mutqin SRS</span></h1>
+          <p class="brand-subtitle">نظام التكرار المتباعد الذكي</p>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="التنقل الرئيسي">
+        <button type="button" class="nav-btn active" data-tab="review">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          <span>المراجعة اليومية</span>
+          <span class="nav-badge" id="badge-review">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="add">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          <span>إضافة كلمة / جملة</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="mastered">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>الكلمات المحفوظة</span>
+          <span class="nav-badge badge-success" id="badge-mastered">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-tab="library">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>إدارة البطاقات</span>
+          <span class="nav-badge badge-neutral" id="badge-all">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="speed-toggle-btn" title="تبديل سرعة النطق" aria-label="تبديل سرعة النطق">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span class="speed-label" id="speed-label" dir="ltr">1.0x</span>
+        </button>
+        <button type="button" class="icon-btn" id="theme-toggle-btn" title="تبديل المظهر الليلي/النهاري" aria-label="تبديل المظهر">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="sim-banner hidden" id="sim-banner" role="status">
+      <div class="sim-banner-info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <span>وضع محاكاة الوقت مُفعّل: أنت الآن في <strong id="sim-date-text"></strong> (+<span id="sim-offset-days">0</span> يوم)</span>
+      </div>
+      <button type="button" class="btn-sm btn-outline" id="sim-reset-banner-btn">العودة لليوم الفعلي</button>
+    </div>
+
+    <!-- TAB 1: DAILY REVIEW -->
+    <section id="tab-review" class="tab-panel active" aria-labelledby="review-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="review-heading" class="section-title">المراجعة اليومية</h2>
+          <p class="section-desc">راجع البطاقات المستحقة اليوم وحدد مستوى تذكرك لجدولتها تلقائياً</p>
+        </div>
+        <div class="kpi-strip">
+          <div class="kpi-pill">
+            <span class="kpi-label">مستحقة اليوم</span>
+            <strong class="kpi-val" id="kpi-due">0</strong>
+          </div>
+          <div class="kpi-pill">
+            <span class="kpi-label">قيد التعلم</span>
+            <strong class="kpi-val" id="kpi-learning">0</strong>
+          </div>
+          <div class="kpi-pill kpi-pill-success">
+            <span class="kpi-label">تم حفظها</span>
+            <strong class="kpi-val" id="kpi-mastered">0</strong>
+          </div>
+        </div>
+      </div>
+      <div id="review-stage"></div>
+    </section>
+
+    <!-- TAB 2: ADD NEW WORD/SENTENCE -->
+    <section id="tab-add" class="tab-panel hidden" aria-labelledby="add-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="add-heading" class="section-title">إضافة كلمة أو جملة جديدة</h2>
+          <p class="section-desc">أضف كلماتك وجملك الخاصة وسيقوم التطبيق بترجمتها ونطقها وجدولتها لك</p>
+        </div>
+      </div>
+
+      <div class="card form-card">
+        <form id="add-card-form" novalidate>
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-en" class="form-label">الكلمة أو الجملة بالإنجليزية <span class="required">*</span></label>
+              <span class="type-pill" id="detected-type-pill">كلمة مفردة</span>
+            </div>
+            <div class="input-with-actions">
+              <input
+                type="text"
+                id="input-en"
+                class="form-input input-en"
+                dir="ltr"
+                placeholder="Example: Persistence leads to success"
+                autocomplete="off"
+                required
+              />
+              <div class="inline-audio-group">
+                <button type="button" class="btn-audio" id="preview-us-btn" title="استماع بالنطق الأمريكي">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span dir="ltr">US</span>
+                </button>
+                <button type="button" class="btn-audio" id="preview-uk-btn" title="استماع بالنطق البريطاني">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                  <span dir="ltr">UK</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="label-row">
+              <label for="input-ar" class="form-label">الترجمة العربية <span class="required">*</span></label>
+              <button type="button" class="btn-translate" id="auto-translate-btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></svg>
+                <span id="translate-btn-text">ترجمة تلقائية</span>
+              </button>
+            </div>
+            <input
+              type="text"
+              id="input-ar"
+              class="form-input"
+              placeholder="مثال: المثابرة تؤدي إلى النجاح"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="input-note" class="form-label">ملاحظة أو مثال إضافي (اختياري)</label>
+            <input
+              type="text"
+              id="input-note"
+              class="form-input"
+              placeholder="مثال: تُستخدم في سياق العمل أو الدراسة..."
+            />
+          </div>
+
+          <div class="form-group">
+            <span class="form-label">التصنيف الأولي وموعد العرض القادم</span>
+            <div class="difficulty-selector" role="radiogroup" aria-label="اختر مستوى الصعوبة الأولي">
+              <label class="diff-option diff-hard">
+                <input type="radio" name="initial-rating" value="hard" checked />
+                <span class="diff-box">
+                  <strong>صعبة</strong>
+                  <small>تُعرض كل يومين (2)</small>
+                </span>
+              </label>
+              <label class="diff-option diff-medium">
+                <input type="radio" name="initial-rating" value="medium" />
+                <span class="diff-box">
+                  <strong>متوسطة</strong>
+                  <small>تُعرض كل 3 أيام</small>
+                </span>
+              </label>
+              <label class="diff-option diff-easy">
+                <input type="radio" name="initial-rating" value="easy" />
+                <span class="diff-box">
+                  <strong>سهلة</strong>
+                  <small>تُعرض بعد 5 أيام</small>
+                </span>
+              </label>
+              <label class="diff-option diff-mastered">
+                <input type="radio" name="initial-rating" value="mastered" />
+                <span class="diff-box">
+                  <strong>حفظ مباشرة</strong>
+                  <small>تُضاف لجدول المحفوظات</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-primary btn-lg">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              <span>حفظ وإضافة للتطبيق</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: MASTERED / SAVED WORDS -->
+    <section id="tab-mastered" class="tab-panel hidden" aria-labelledby="mastered-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="mastered-heading" class="section-title">الكلمات والجمل المحفوظة</h2>
+          <p class="section-desc">قائمة الكلمات التي أتقنتها وتم نقلها إلى جدول الحفظ الدائم</p>
+        </div>
+        <div class="header-tools">
+          <button type="button" class="btn-secondary" id="toggle-audio-drill-btn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <span>وضع التدريب الصوتي</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="audio-drill-panel hidden" id="audio-drill-panel">
+        <div class="drill-header">
+          <span class="drill-badge">التدريب الصوتي للمحفوظات</span>
+          <span class="drill-counter" id="drill-counter">0 / 0</span>
+        </div>
+        <div class="drill-body">
+          <p class="drill-en" id="drill-en" dir="ltr">—</p>
+          <p class="drill-ar" id="drill-ar">—</p>
+        </div>
+        <div class="drill-controls">
+          <button type="button" class="btn-outline btn-sm" id="drill-prev-btn">السابق</button>
+          <button type="button" class="btn-audio" id="drill-us-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span dir="ltr">US</span>
+          </button>
+          <button type="button" class="btn-audio" id="drill-uk-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span dir="ltr">UK</span>
+          </button>
+          <button type="button" class="btn-primary btn-sm" id="drill-autoplay-btn">تشغيل متتالي</button>
+          <button type="button" class="btn-outline btn-sm" id="drill-next-btn">التالي</button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="mastered-search" class="search-input" placeholder="ابحث في الكلمات المحفوظة..." />
+        </div>
+        <div class="filter-pills" role="group" aria-label="تصفية النوع">
+          <button type="button" class="filter-chip active" data-mastered-filter="all">الكل</button>
+          <button type="button" class="filter-chip" data-mastered-filter="word">كلمات فقط</button>
+          <button type="button" class="filter-chip" data-mastered-filter="sentence">جمل فقط</button>
+        </div>
+      </div>
+
+      <div id="mastered-list-container"></div>
+    </section>
+
+    <!-- TAB 4: ALL CARDS, SIMULATOR & BACKUP -->
+    <section id="tab-library" class="tab-panel hidden" aria-labelledby="library-heading">
+      <div class="section-header">
+        <div>
+          <h2 id="library-heading" class="section-title">إدارة البطاقات والنسخ الاحتياطي</h2>
+          <p class="section-desc">استعرض جميع بطاقاتك، اختبر مواعيد التكرار، أو انقل بياناتك بين الأجهزة</p>
+        </div>
+      </div>
+
+      <div class="tools-grid">
+        <div class="card tool-card">
+          <div class="tool-card-head">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <h3>محاكي الأيام (لاختبار الجدولة)</h3>
+          </div>
+          <p class="tool-card-desc">قدّم التاريخ افتراضياً للتأكد من ظهور البطاقات الصعبة (2 يوم)، المتوسطة (3 أيام)، والسهلة (5 ثم 10 أيام).</p>
+          <div class="sim-buttons">
+            <button type="button" class="btn-outline btn-sm" data-advance-days="1">+1 يوم</button>
+            <button type="button" class="btn-outline btn-sm" data-advance-days="2">+2 يوم</button>
+            <button type="button" class="btn-outline btn-sm" data-advance-days="3">+3 أيام</button>
+            <button type="button" class="btn-outline btn-sm" data-advance-days="5">+5 أيام</button>
+            <button type="button" class="btn-ghost btn-sm" id="sim-reset-btn">تصفير</button>
+          </div>
+        </div>
+
+        <div class="card tool-card">
+          <div class="tool-card-head">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <h3>النسخ الاحتياطي ونقل البيانات</h3>
+          </div>
+          <p class="tool-card-desc">احفظ نسخة من كلماتك كملف JSON أو Excel (CSV) لنقلها بسهولة إلى تطبيق الهاتف.</p>
+          <div class="sim-buttons">
+            <button type="button" class="btn-secondary btn-sm" id="export-json-btn">تصدير JSON</button>
+            <button type="button" class="btn-outline btn-sm" id="export-csv-btn">تصدير CSV</button>
+            <label class="btn-outline btn-sm file-upload-label">
+              <span>استيراد JSON</span>
+              <input type="file" id="import-json-input" accept=".json" hidden />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="library-search" class="search-input" placeholder="ابحث في جميع الكلمات والجمل..." />
+        </div>
+        <div class="filter-pills" role="group" aria-label="تصفية الحالة">
+          <button type="button" class="filter-chip active" data-lib-filter="all">الكل</button>
+          <button type="button" class="filter-chip" data-lib-filter="hard">صعبة (2ي)</button>
+          <button type="button" class="filter-chip" data-lib-filter="medium">متوسطة (3ي)</button>
+          <button type="button" class="filter-chip" data-lib-filter="easy">سهلة (5/10ي)</button>
+          <button type="button" class="filter-chip" data-lib-filter="mastered">محفوظة</button>
+        </div>
+      </div>
+
+      <div id="library-list-container"></div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-bottom-nav" aria-label="شريط التنقل السفلي">
+    <button type="button" class="mobile-nav-btn active" data-tab="review">
+      <div class="mobile-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="mobile-dot" id="mob-badge-review">0</span>
+      </div>
+      <span>المراجعة</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="add">
+      <div class="mobile-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+      </div>
+      <span>إضافة</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="mastered">
+      <div class="mobile-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <span class="mobile-dot dot-success" id="mob-badge-mastered">0</span>
+      </div>
+      <span>المحفوظة</span>
+    </button>
+    <button type="button" class="mobile-nav-btn" data-tab="library">
+      <div class="mobile-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      </div>
+      <span>البطاقات</span>
+    </button>
+  </nav>
+
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Dynamic PWA Manifest so single-file index.html works as an installable mobile app */
+      try {
+        const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%231d4ed8'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='32' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M256 112L96 192l160 80 160-80-160-80z'/%3E%3Cpath d='M96 336l160 80 160-80'/%3E%3Cpath d='M96 264l160 80 160-80'/%3E%3C/g%3E%3C/svg%3E";
+        const manifestObj = {
+          name: "مُتقِن | Mutqin SRS",
+          short_name: "مُتقِن SRS",
+          start_url: location.href,
+          display: "standalone",
+          background_color: "#f8fafc",
+          theme_color: "#1d4ed8",
+          dir: "rtl",
+          lang: "ar",
+          icons: [{ src: iconSvg, sizes: "512x512", type: "image/svg+xml" }]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(manifestBlob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
+
+      /* ==================== 1. SRS ENGINE ==================== */
+      const STORAGE_KEY = "mutqin_srs_cards_v1";
+      const DAY_MS = 24 * 60 * 60 * 1000;
+      let simulatedOffsetDays = 0;
+
+      const MutqinSRS = {
+        getVirtualNow: () => Date.now() + simulatedOffsetDays * DAY_MS,
+        getOffsetDays: () => simulatedOffsetDays,
+        advanceDays: (days) => { simulatedOffsetDays += Number(days) || 0; return simulatedOffsetDays; },
+        resetDays: () => { simulatedOffsetDays = 0; return 0; },
+        loadCards: () => {
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : [];
+          } catch (e) { return []; }
+        },
+        saveCards: (cards) => {
+          try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cards)); } catch (e) {}
+        },
+        detectContentType: (text) => {
+          const cleaned = (text || "").trim();
+          const words = cleaned.split(/\s+/).filter(Boolean);
+          return words.length > 1 || /[.!?؟،,]/.test(cleaned) ? "sentence" : "word";
+        },
+        calculateSchedule: (rating, currentEasyStreak = 0, baseTimestamp = MutqinSRS.getVirtualNow()) => {
+          if (rating === "mastered") {
+            return { status: "mastered", intervalDays: 0, easyStreak: currentEasyStreak, dueAt: null, masteredAt: baseTimestamp };
+          }
+          if (rating === "hard") {
+            return { status: "hard", intervalDays: 2, easyStreak: 0, dueAt: baseTimestamp + 2 * DAY_MS, masteredAt: null };
+          }
+          if (rating === "medium") {
+            return { status: "medium", intervalDays: 3, easyStreak: 0, dueAt: baseTimestamp + 3 * DAY_MS, masteredAt: null };
+          }
+          const nextEasyStreak = (currentEasyStreak || 0) + 1;
+          const interval = nextEasyStreak >= 2 ? 10 : 5;
+          return { status: "easy", intervalDays: interval, easyStreak: nextEasyStreak, dueAt: baseTimestamp + interval * DAY_MS, masteredAt: null };
+        },
+        createCard: ({ english, arabic, note = "", initialRating = "hard" }) => {
+          const now = MutqinSRS.getVirtualNow();
+          const schedule = MutqinSRS.calculateSchedule(initialRating, 0, now);
+          return {
+            id: "card_" + now + "_" + Math.random().toString(36).slice(2, 7),
+            english: english.trim(),
+            arabic: arabic.trim(),
+            note: note.trim(),
+            type: MutqinSRS.detectContentType(english),
+            status: schedule.status,
+            intervalDays: schedule.intervalDays,
+            easyStreak: schedule.easyStreak,
+            createdAt: now,
+            dueAt: schedule.dueAt,
+            masteredAt: schedule.masteredAt,
+            reviewCount: 0
+          };
+        },
+        reviewCard: (card, rating) => {
+          const now = MutqinSRS.getVirtualNow();
+          const schedule = MutqinSRS.calculateSchedule(rating, card.easyStreak || 0, now);
+          return {
+            ...card,
+            status: schedule.status,
+            intervalDays: schedule.intervalDays,
+            easyStreak: schedule.easyStreak,
+            dueAt: schedule.dueAt,
+            masteredAt: schedule.masteredAt,
+            reviewCount: (card.reviewCount || 0) + 1
+          };
+        },
+        isCardDue: (card) => card.status !== "mastered" && Boolean(card.dueAt) && card.dueAt <= MutqinSRS.getVirtualNow(),
+        getDaysRemaining: (card) => {
+          if (card.status === "mastered" || !card.dueAt) return 0;
+          const diff = card.dueAt - MutqinSRS.getVirtualNow();
+          return diff <= 0 ? 0 : Math.ceil(diff / DAY_MS);
+        }
+      };
+
+      /* ==================== 2. SPEECH & TRANSLATOR ==================== */
+      let speechRate = 1.0;
+      let cachedVoices = [];
+
+      function refreshVoices() {
+        if ("speechSynthesis" in window) {
+          cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+      }
+      if ("speechSynthesis" in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      const MutqinSpeech = {
+        toggleRate: () => { speechRate = speechRate === 1.0 ? 0.75 : 1.0; return speechRate; },
+        speak: (text, accent = "US", onEndCallback = null) => {
+          const cleanText = (text || "").trim();
+          if (!cleanText || !("speechSynthesis" in window)) return false;
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(cleanText);
+          const lang = accent === "UK" ? "en-GB" : "en-US";
+          utterance.lang = lang;
+          utterance.rate = speechRate;
+          if (!cachedVoices.length) refreshVoices();
+          const exact = cachedVoices.find((v) => v.lang && v.lang.toLowerCase() === lang.toLowerCase());
+          const fallback = cachedVoices.find((v) => v.lang && v.lang.toLowerCase().startsWith("en"));
+          if (exact || fallback) utterance.voice = exact || fallback;
+          if (typeof onEndCallback === "function") {
+            utterance.onend = onEndCallback;
+            utterance.onerror = onEndCallback;
+          }
+          window.speechSynthesis.speak(utterance);
+          return true;
+        },
+        stopSpeech: () => { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); },
+        translateEnToAr: async (englishText) => {
+          const query = (englishText || "").trim();
+          if (!query) throw new Error("EMPTY");
+          const url = "https://api.mymemory.translated.net/get?q=" + encodeURIComponent(query) + "&langpair=en|ar";
+          const response = await fetch(url);
+          if (!response.ok) throw new Error("NET");
+          const data = await response.json();
+          const translated = data && data.responseData && data.responseData.translatedText;
+          if (!translated) throw new Error("NONE");
+          return translated.trim();
+        }
+      };
+
+      /* ==================== 3. UI CONTROLLER ==================== */
+      let cards = MutqinSRS.loadCards();
+      let activeTab = "review";
+      let isAnswerRevealed = false;
+      let masteredFilter = "all";
+      let libraryFilter = "all";
+      let drillActive = false;
+      let drillIndex = 0;
+      let drillAutoplaying = false;
+
+      const reviewStage = document.getElementById("review-stage");
+      const masteredContainer = document.getElementById("mastered-list-container");
+      const libraryContainer = document.getElementById("library-list-container");
+      const toastContainer = document.getElementById("toast-container");
+
+      function showToast(message) {
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = message;
+        toastContainer.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement("div");
+        div.textContent = str || "";
+        return div.innerHTML;
+      }
+
+      function persist() {
+        MutqinSRS.saveCards(cards);
+        updateCounters();
+      }
+
+      function updateCounters() {
+        const dueCount = cards.filter(MutqinSRS.isCardDue).length;
+        const masteredCount = cards.filter((c) => c.status === "mastered").length;
+        const learningCount = cards.length - masteredCount;
+
+        document.getElementById("badge-review").textContent = dueCount;
+        document.getElementById("badge-mastered").textContent = masteredCount;
+        document.getElementById("badge-all").textContent = cards.length;
+        document.getElementById("mob-badge-review").textContent = dueCount;
+        document.getElementById("mob-badge-mastered").textContent = masteredCount;
+        document.getElementById("kpi-due").textContent = dueCount;
+        document.getElementById("kpi-learning").textContent = learningCount;
+        document.getElementById("kpi-mastered").textContent = masteredCount;
+
+        const offset = MutqinSRS.getOffsetDays();
+        const simBanner = document.getElementById("sim-banner");
+        if (offset > 0) {
+          const simDate = new Date(MutqinSRS.getVirtualNow()).toLocaleDateString("ar-IQ", {
+            weekday: "long", year: "numeric", month: "short", day: "numeric"
+          });
+          document.getElementById("sim-date-text").textContent = simDate;
+          document.getElementById("sim-offset-days").textContent = offset;
+          simBanner.classList.remove("hidden");
+        } else {
+          simBanner.classList.add("hidden");
+        }
+      }
+
+      function switchTab(tabName) {
+        activeTab = tabName;
+        stopDrillAutoplay();
+        document.querySelectorAll(".tab-panel").forEach((panel) => {
+          panel.classList.toggle("hidden", panel.id !== "tab-" + tabName);
+        });
+        document.querySelectorAll("[data-tab]").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        renderActiveTab();
+      }
+
+      function renderActiveTab() {
+        updateCounters();
+        if (activeTab === "review") renderReviewStage();
+        if (activeTab === "mastered") renderMasteredList();
+        if (activeTab === "library") renderLibraryList();
+      }
+
+      function renderReviewStage() {
+        const dueCards = cards.filter(MutqinSRS.isCardDue);
+
+        if (cards.length === 0) {
+          reviewStage.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </div>
+              <h3 class="empty-title">قائمتك فارغة حالياً — ابدأ بإضافة كلماتك</h3>
+              <p class="empty-desc">التطبيق يعرض الكلمات والجمل التي تضيفها أنت فقط. أضف أول كلمة أو جملة وسنبدأ بجدولتها ونطقها لك فوراً.</p>
+              <button type="button" class="btn-primary" id="empty-go-add-btn">إضافة أول كلمة أو جملة</button>
+            </div>
+          `;
+          document.getElementById("empty-go-add-btn").addEventListener("click", () => switchTab("add"));
+          return;
+        }
+
+        if (dueCards.length === 0) {
+          const learningCards = cards.filter((c) => c.status !== "mastered");
+          let nextMsg = "جميع كلماتك الحالية انتقلت إلى جدول الكلمات المحفوظة!";
+          if (learningCards.length > 0) {
+            const minDays = Math.min(...learningCards.map(MutqinSRS.getDaysRemaining));
+            nextMsg = `أحسنت! لا توجد بطاقات مستحقة اليوم. أقرب مراجعة قادمة بعد ${minDays} ${minDays === 1 ? "يوم" : "أيام"}.`;
+          }
+
+          reviewStage.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3 class="empty-title">أتممت مراجعة اليوم بنجاح</h3>
+              <p class="empty-desc">${escapeHtml(nextMsg)}</p>
+              <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
+                <button type="button" class="btn-primary" id="done-go-add-btn">إضافة كلمات جديدة</button>
+                <button type="button" class="btn-secondary" id="done-go-mastered-btn">عرض الكلمات المحفوظة</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("done-go-add-btn").addEventListener("click", () => switchTab("add"));
+          document.getElementById("done-go-mastered-btn").addEventListener("click", () => switchTab("mastered"));
+          return;
+        }
+
+        const current = dueCards[0];
+        const nextEasyDays = (current.easyStreak || 0) >= 1 ? 10 : 5;
+        const statusLabels = {
+          hard: "صعبة (كل يومين)",
+          medium: "متوسطة (كل 3 أيام)",
+          easy: current.easyStreak >= 2 ? "سهلة (كل 10 أيام)" : "سهلة (كل 5 أيام)"
+        };
+
+        const totalLearning = cards.filter((c) => c.status !== "mastered").length;
+        const reviewedTodayRatio = totalLearning > 0
+          ? Math.max(8, Math.round(((totalLearning - dueCards.length) / totalLearning) * 100))
+          : 100;
+
+        reviewStage.innerHTML = `
+          <article class="card flashcard">
+            <div class="flashcard-top">
+              <div class="progress-wrap" aria-hidden="true">
+                <div class="progress-fill" style="width: ${reviewedTodayRatio}%"></div>
+              </div>
+              <span class="progress-text">المتبقي: ${dueCards.length}</span>
+            </div>
+
+            <div class="flashcard-meta">
+              <span class="badge badge-type">${current.type === "sentence" ? "جملة" : "كلمة"}</span>
+              <span class="badge badge-${current.status}">${statusLabels[current.status] || "قيد التعلم"}</span>
+            </div>
+
+            <p class="flashcard-english" dir="ltr">${escapeHtml(current.english)}</p>
+
+            <div class="flashcard-audio-bar">
+              <button type="button" class="btn-audio" id="card-speak-us">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span dir="ltr">نطق US</span>
+              </button>
+              <button type="button" class="btn-audio" id="card-speak-uk">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span dir="ltr">نطق UK</span>
+              </button>
+            </div>
+
+            ${
+              !isAnswerRevealed
+                ? `<button type="button" class="btn-primary btn-lg" id="reveal-answer-btn">إظهار الترجمة وخيارات التقييم</button>`
+                : `
+                  <div class="flashcard-answer">
+                    <p class="flashcard-arabic">${escapeHtml(current.arabic)}</p>
+                    ${current.note ? `<p class="flashcard-note">${escapeHtml(current.note)}</p>` : ""}
+
+                    <div class="rating-grid">
+                      <button type="button" class="rate-btn rate-hard" data-rate="hard">
+                        <strong>صعبة</strong>
+                        <span>كل يومين (2)</span>
+                      </button>
+                      <button type="button" class="rate-btn rate-medium" data-rate="medium">
+                        <strong>متوسطة</strong>
+                        <span>كل 3 أيام</span>
+                      </button>
+                      <button type="button" class="rate-btn rate-easy" data-rate="easy">
+                        <strong>سهلة</strong>
+                        <span>بعد ${nextEasyDays} أيام</span>
+                      </button>
+                      <button type="button" class="rate-btn rate-mastered" data-rate="mastered">
+                        <strong>حفظ</strong>
+                        <span>نقل للمحفوظات</span>
+                      </button>
+                    </div>
+                  </div>
+                `
+            }
+          </article>
+        `;
+
+        document.getElementById("card-speak-us").addEventListener("click", () => MutqinSpeech.speak(current.english, "US"));
+        document.getElementById("card-speak-uk").addEventListener("click", () => MutqinSpeech.speak(current.english, "UK"));
+
+        if (!isAnswerRevealed) {
+          document.getElementById("reveal-answer-btn").addEventListener("click", () => {
+            isAnswerRevealed = true;
+            renderReviewStage();
+          });
+        } else {
+          reviewStage.querySelectorAll("[data-rate]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const rating = btn.dataset.rate;
+              const idx = cards.findIndex((c) => c.id === current.id);
+              if (idx !== -1) {
+                cards[idx] = MutqinSRS.reviewCard(cards[idx], rating);
+                persist();
+                isAnswerRevealed = false;
+                const feedbackMap = {
+                  hard: "تم تحديدها صعبة — ستظهر بعد يومين",
+                  medium: "تم تحديدها متوسطة — ستظهر بعد 3 أيام",
+                  easy: `تم تحديدها سهلة — ستظهر بعد ${cards[idx].intervalDays} أيام`,
+                  mastered: "ممتاز! تم نقلها إلى جدول الكلمات المحفوظة"
+                };
+                showToast(feedbackMap[rating]);
+                renderReviewStage();
+              }
+            });
+          });
+        }
+      }
+
+      function getFilteredMastered() {
+        const query = (document.getElementById("mastered-search").value || "").trim().toLowerCase();
+        return cards
+          .filter((c) => c.status === "mastered")
+          .filter((c) => masteredFilter === "all" || c.type === masteredFilter)
+          .filter((c) => !query || c.english.toLowerCase().includes(query) || c.arabic.toLowerCase().includes(query))
+          .sort((a, b) => (b.masteredAt || b.createdAt) - (a.masteredAt || a.createdAt));
+      }
+
+      function renderMasteredList() {
+        const list = getFilteredMastered();
+        const totalMastered = cards.filter((c) => c.status === "mastered").length;
+        updateDrillPanel(list);
+
+        if (totalMastered === 0) {
+          masteredContainer.innerHTML = `
+            <div class="empty-state">
+              <div class="empty-icon">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <h3 class="empty-title">جدول الكلمات المحفوظة فارغ حالياً</h3>
+              <p class="empty-desc">عندما تضغط على زر «حفظ» أثناء المراجعة أو عند إضافة كلمة متقنة، ستظهر هنا مرتبة مع نطقها الصوتي.</p>
+              <button type="button" class="btn-primary" id="mastered-empty-btn">الذهاب للمراجعة</button>
+            </div>
+          `;
+          document.getElementById("mastered-empty-btn").addEventListener("click", () => switchTab("review"));
+          return;
+        }
+
+        if (list.length === 0) {
+          masteredContainer.innerHTML = `
+            <div class="empty-state">
+              <h3 class="empty-title">لا توجد نتائج مطابقة لبحثك</h3>
+              <p class="empty-desc">جرّب البحث بكلمة أخرى أو تغيير الفلتر.</p>
+            </div>
+          `;
+          return;
+        }
+
+        masteredContainer.innerHTML = `
+          <div class="words-grid">
+            ${list.map((item) => `
+              <article class="word-item-card">
+                <div>
+                  <div class="word-item-top">
+                    <span class="badge badge-mastered">محفوظة</span>
+                    <span class="badge badge-type">${item.type === "sentence" ? "جملة" : "كلمة"}</span>
+                  </div>
+                  <p class="word-item-en" dir="ltr">${escapeHtml(item.english)}</p>
+                  <p class="word-item-ar">${escapeHtml(item.arabic)}</p>
+                  ${item.note ? `<p class="word-item-note">${escapeHtml(item.note)}</p>` : ""}
+                </div>
+                <div class="word-item-footer">
+                  <div class="mini-audio-btns">
+                    <button type="button" class="btn-mini" data-speak-text="${escapeHtml(item.english)}" data-accent="US">US</button>
+                    <button type="button" class="btn-mini" data-speak-text="${escapeHtml(item.english)}" data-accent="UK">UK</button>
+                  </div>
+                  <button type="button" class="btn-mini" data-restore-id="${item.id}">إعادة للتعلم</button>
+                </div>
+              </article>
+            `).join("")}
+          </div>
+        `;
+
+        masteredContainer.querySelectorAll("[data-speak-text]").forEach((btn) => {
+          btn.addEventListener("click", () => MutqinSpeech.speak(btn.dataset.speakText, btn.dataset.accent));
+        });
+
+        masteredContainer.querySelectorAll("[data-restore-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = cards.findIndex((c) => c.id === btn.dataset.restoreId);
+            if (idx !== -1) {
+              cards[idx] = MutqinSRS.reviewCard(cards[idx], "hard");
+              persist();
+              showToast("تمت إعادة البطاقة إلى المراجعة (صعبة - كل يومين)");
+              renderMasteredList();
+            }
+          });
+        });
+      }
+
+      function updateDrillPanel(list) {
+        const panel = document.getElementById("audio-drill-panel");
+        if (!drillActive || list.length === 0) {
+          panel.classList.add("hidden");
+          stopDrillAutoplay();
+          return;
+        }
+        panel.classList.remove("hidden");
+        if (drillIndex >= list.length) drillIndex = 0;
+        const item = list[drillIndex];
+        document.getElementById("drill-counter").textContent = `${drillIndex + 1} / ${list.length}`;
+        document.getElementById("drill-en").textContent = item.english;
+        document.getElementById("drill-ar").textContent = item.arabic;
+      }
+
+      function stopDrillAutoplay() {
+        drillAutoplaying = false;
+        MutqinSpeech.stopSpeech();
+        const btn = document.getElementById("drill-autoplay-btn");
+        if (btn) btn.textContent = "تشغيل متتالي";
+      }
+
+      function runDrillAutoplayStep() {
+        if (!drillAutoplaying) return;
+        const list = getFilteredMastered();
+        if (!list.length) { stopDrillAutoplay(); return; }
+        updateDrillPanel(list);
+        MutqinSpeech.speak(list[drillIndex].english, "US", () => {
+          if (!drillAutoplaying) return;
+          setTimeout(() => {
+            if (!drillAutoplaying) return;
+            drillIndex = (drillIndex + 1) % list.length;
+            runDrillAutoplayStep();
+          }, 950);
+        });
+      }
+
+      function renderLibraryList() {
+        const query = (document.getElementById("library-search").value || "").trim().toLowerCase();
+        const filtered = cards
+          .filter((c) => libraryFilter === "all" || c.status === libraryFilter)
+          .filter((c) => !query || c.english.toLowerCase().includes(query) || c.arabic.toLowerCase().includes(query))
+          .sort((a, b) => b.createdAt - a.createdAt);
+
+        if (cards.length === 0) {
+          libraryContainer.innerHTML = `
+            <div class="empty-state">
+              <h3 class="empty-title">لا توجد بطاقات مضافة بعد</h3>
+              <p class="empty-desc">جميع الكلمات والجمل التي تضيفها ستظهر هنا لإدارتها وتعديلها.</p>
+              <button type="button" class="btn-primary" id="lib-empty-add-btn">إضافة كلمة جديدة</button>
+            </div>
+          `;
+          document.getElementById("lib-empty-add-btn").addEventListener("click", () => switchTab("add"));
+          return;
+        }
+
+        if (filtered.length === 0) {
+          libraryContainer.innerHTML = `
+            <div class="empty-state">
+              <h3 class="empty-title">لا توجد بطاقات مطابقة</h3>
+              <p class="empty-desc">عدّل كلمات البحث أو اختر فلتر حالة مختلف.</p>
+            </div>
+          `;
+          return;
+        }
+
+        const statusBadgeText = {
+          hard: "صعبة • كل يومين",
+          medium: "متوسطة • كل 3 أيام",
+          easy: "سهلة",
+          mastered: "محفوظة"
+        };
+
+        libraryContainer.innerHTML = `
+          <div class="words-grid">
+            ${filtered.map((item) => {
+              const daysLeft = MutqinSRS.getDaysRemaining(item);
+              const scheduleHint = item.status === "mastered"
+                ? "في جدول المحفوظات"
+                : daysLeft === 0 ? "مستحقة للمراجعة الآن" : `تُعرض بعد ${daysLeft} ${daysLeft === 1 ? "يوم" : "أيام"}`;
+              const easyTag = item.status === "easy" ? `سهلة • كل ${item.intervalDays} أيام` : statusBadgeText[item.status];
+              return `
+                <article class="word-item-card">
+                  <div>
+                    <div class="word-item-top">
+                      <span class="badge badge-${item.status}">${easyTag}</span>
+                      <span class="badge badge-type">${scheduleHint}</span>
+                    </div>
+                    <p class="word-item-en" dir="ltr">${escapeHtml(item.english)}</p>
+                    <p class="word-item-ar">${escapeHtml(item.arabic)}</p>
+                  </div>
+                  <div class="word-item-footer">
+                    <div class="mini-audio-btns">
+                      <button type="button" class="btn-mini" data-lib-speak="${escapeHtml(item.english)}" data-accent="US">US</button>
+                      <button type="button" class="btn-mini" data-lib-speak="${escapeHtml(item.english)}" data-accent="UK">UK</button>
+                    </div>
+                    <button type="button" class="btn-mini btn-danger-ghost" data-delete-id="${item.id}">حذف</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        `;
+
+        libraryContainer.querySelectorAll("[data-lib-speak]").forEach((btn) => {
+          btn.addEventListener("click", () => MutqinSpeech.speak(btn.dataset.libSpeak, btn.dataset.accent));
+        });
+
+        libraryContainer.querySelectorAll("[data-delete-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            cards = cards.filter((c) => c.id !== btn.dataset.deleteId);
+            persist();
+            showToast("تم حذف البطاقة");
+            renderLibraryList();
+          });
+        });
+      }
+
+      /* Event Bindings */
+      document.querySelectorAll("[data-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      const savedTheme = localStorage.getItem("mutqin_theme") || "light";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.getElementById("theme-toggle-btn").addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", next);
+        localStorage.setItem("mutqin_theme", next);
+      });
+
+      document.getElementById("speed-toggle-btn").addEventListener("click", () => {
+        const rate = MutqinSpeech.toggleRate();
+        document.getElementById("speed-label").textContent = rate.toFixed(rate === 1 ? 1 : 2) + "x";
+        showToast(rate === 0.75 ? "تم تفعيل النطق البطيء (0.75x)" : "تم تفعيل النطق الطبيعي (1.0x)");
+      });
+
+      const inputEn = document.getElementById("input-en");
+      const typePill = document.getElementById("detected-type-pill");
+      inputEn.addEventListener("input", () => {
+        const kind = MutqinSRS.detectContentType(inputEn.value);
+        typePill.textContent = kind === "sentence" ? "جملة كاملة" : "كلمة مفردة";
+      });
+
+      document.getElementById("preview-us-btn").addEventListener("click", () => {
+        if (!inputEn.value.trim()) return showToast("اكتب الكلمة أو الجملة أولاً");
+        MutqinSpeech.speak(inputEn.value, "US");
+      });
+
+      document.getElementById("preview-uk-btn").addEventListener("click", () => {
+        if (!inputEn.value.trim()) return showToast("اكتب الكلمة أو الجملة أولاً");
+        MutqinSpeech.speak(inputEn.value, "UK");
+      });
+
+      document.getElementById("auto-translate-btn").addEventListener("click", async () => {
+        const text = inputEn.value.trim();
+        if (!text) return showToast("أدخل الكلمة أو الجملة الإنجليزية أولاً");
+        const btnText = document.getElementById("translate-btn-text");
+        btnText.textContent = "جاري الترجمة...";
+        try {
+          const translated = await MutqinSpeech.translateEnToAr(text);
+          document.getElementById("input-ar").value = translated;
+          showToast("تم جلب الترجمة بنجاح");
+        } catch (err) {
+          showToast("تعذّر الاتصال بخدمة الترجمة، يمكنك كتابتها يدوياً");
+        } finally {
+          btnText.textContent = "ترجمة تلقائية";
+        }
+      });
+
+      document.getElementById("add-card-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const en = inputEn.value.trim();
+        const ar = document.getElementById("input-ar").value.trim();
+        const note = document.getElementById("input-note").value.trim();
+        const rating = document.querySelector('input[name="initial-rating"]:checked').value;
+
+        if (!en || !ar) {
+          showToast("يرجى إدخال النص الإنجليزي والترجمة العربية");
+          return;
+        }
+
+        const newCard = MutqinSRS.createCard({ english: en, arabic: ar, note, initialRating: rating });
+        cards.unshift(newCard);
+        persist();
+        e.target.reset();
+        typePill.textContent = "كلمة مفردة";
+        showToast(rating === "mastered" ? "تمت الإضافة مباشرة إلى الكلمات المحفوظة" : "تمت إضافة البطاقة وجدولتها بنجاح");
+      });
+
+      document.getElementById("mastered-search").addEventListener("input", renderMasteredList);
+      document.querySelectorAll("[data-mastered-filter]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          masteredFilter = chip.dataset.masteredFilter;
+          document.querySelectorAll("[data-mastered-filter]").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          drillIndex = 0;
+          renderMasteredList();
+        });
+      });
+
+      document.getElementById("toggle-audio-drill-btn").addEventListener("click", () => {
+        const list = getFilteredMastered();
+        if (!list.length) return showToast("أضف كلمات محفوظة أولاً لتشغيل التدريب الصوتي");
+        drillActive = !drillActive;
+        drillIndex = 0;
+        if (!drillActive) stopDrillAutoplay();
+        renderMasteredList();
+      });
+
+      document.getElementById("drill-prev-btn").addEventListener("click", () => {
+        const list = getFilteredMastered();
+        if (!list.length) return;
+        drillIndex = (drillIndex - 1 + list.length) % list.length;
+        updateDrillPanel(list);
+        MutqinSpeech.speak(list[drillIndex].english, "US");
+      });
+
+      document.getElementById("drill-next-btn").addEventListener("click", () => {
+        const list = getFilteredMastered();
+        if (!list.length) return;
+        drillIndex = (drillIndex + 1) % list.length;
+        updateDrillPanel(list);
+        MutqinSpeech.speak(list[drillIndex].english, "US");
+      });
+
+      document.getElementById("drill-us-btn").addEventListener("click", () => {
+        const list = getFilteredMastered();
+        if (list[drillIndex]) MutqinSpeech.speak(list[drillIndex].english, "US");
+      });
+
+      document.getElementById("drill-uk-btn").addEventListener("click", () => {
+        const list = getFilteredMastered();
+        if (list[drillIndex]) MutqinSpeech.speak(list[drillIndex].english, "UK");
+      });
+
+      document.getElementById("drill-autoplay-btn").addEventListener("click", () => {
+        if (drillAutoplaying) {
+          stopDrillAutoplay();
+        } else {
+          drillAutoplaying = true;
+          document.getElementById("drill-autoplay-btn").textContent = "إيقاف";
+          runDrillAutoplayStep();
+        }
+      });
+
+      document.getElementById("library-search").addEventListener("input", renderLibraryList);
+      document.querySelectorAll("[data-lib-filter]").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          libraryFilter = chip.dataset.libFilter;
+          document.querySelectorAll("[data-lib-filter]").forEach((c) => c.classList.remove("active"));
+          chip.classList.add("active");
+          renderLibraryList();
+        });
+      });
+
+      document.querySelectorAll("[data-advance-days]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          MutqinSRS.advanceDays(Number(btn.dataset.advanceDays));
+          isAnswerRevealed = false;
+          renderActiveTab();
+          showToast(`تم تقديم الوقت +${btn.dataset.advanceDays} يوم`);
+        });
+      });
+
+      function handleSimReset() {
+        MutqinSRS.resetDays();
+        isAnswerRevealed = false;
+        renderActiveTab();
+        showToast("تمت العودة للتاريخ الفعلي");
+      }
+      document.getElementById("sim-reset-btn").addEventListener("click", handleSimReset);
+      document.getElementById("sim-reset-banner-btn").addEventListener("click", handleSimReset);
+
+      document.getElementById("export-json-btn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(cards, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mutqin-srs-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("export-csv-btn").addEventListener("click", () => {
+        const header = "English,Arabic,Type,Status,IntervalDays,Note\n";
+        const rows = cards
+          .map((c) => [c.english, c.arabic, c.type, c.status, c.intervalDays, c.note].map((v) => `"${String(v || "").replace(/"/g, '""')}"`).join(","))
+          .join("\n");
+        const blob = new Blob(["\uFEFF" + header + rows], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mutqin-srs-words.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("import-json-input").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!Array.isArray(imported)) throw new Error("Invalid");
+            cards = imported;
+            persist();
+            renderActiveTab();
+            showToast(`تم استيراد ${cards.length} بطاقة بنجاح`);
+          } catch (err) {
+            showToast("ملف JSON غير صالح");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      renderActiveTab();
+    })();
+  </script>
+</body>
+</html>
