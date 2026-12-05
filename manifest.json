@@ -1,0 +1,19 @@
+{
+  "name": "مُتقِن | Mutqin SRS",
+  "short_name": "مُتقِن SRS",
+  "description": "تطبيق التكرار المتباعد والاستدعاء النشط لتعلم الإنجليزية",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1d4ed8",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
